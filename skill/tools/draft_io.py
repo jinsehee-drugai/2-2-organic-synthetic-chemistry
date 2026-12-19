@@ -46,10 +46,18 @@ def kind_of(line):
     return "p"
 
 
+MARK = re.compile(r"(?m)^\[\d\d-\d+\][ \t]*")
+
+
+def strip_marks(text):
+    """The numbers [00-1] that step.py prints in front of the model paragraphs are not text. If a draft copies them, drop them."""
+    return MARK.sub("", text)
+
+
 def parse_blocks(text):
     """[(kind, text), ...] in order. A heading, marker, '- ', '> ' or '^ ' line is always its own block;
     other lines up to a blank line are one paragraph. <!-- comments --> are not text."""
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = strip_marks(re.sub(r"<!--.*?-->", "", text, flags=re.S))
     out, buf = [], []
 
     def flush():
