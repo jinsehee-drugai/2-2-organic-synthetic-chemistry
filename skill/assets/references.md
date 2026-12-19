@@ -1,0 +1,16 @@
+1. Genheden, S.; Thakkar, A.; Chadimová, V.; Reymond, J.-L.; Engkvist, O.; Bjerrum, E. AiZynthFinder: a fast, robust and flexible open-source software for retrosynthetic planning. *Journal of Cheminformatics* **2020**, 12, 70. doi:10.1186/s13321-020-00472-1
+2. Meng, Q.; Zhao, T.; Kang, D.; Huang, B.; Zhan, P.; Liu, X. The development of an effective synthetic route of lesinurad (RDEA594). *Chemistry Central Journal* **2017**, 11, 86. doi:10.1186/s13065-017-0316-y
+3. Stewart, J. J. P. MOPAC Manual, "pKa" keyword. MOPAC 23.2.5. http://openmopac.net/Manual/pka.html
+4. Lipinski, C. A.; Lombardo, F.; Dominy, B. W.; Feeney, P. J. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Advanced Drug Delivery Reviews 1997, 23, 3–25. doi:10.1016/S0169-409X(96)00423-1
+5. Oprea, T. I.; Davis, A. M.; Teague, S. J.; Leeson, P. D. Is there a difference between leads and drugs? A historical perspective. Journal of Chemical Information and Computer Sciences 2001, 41, 1308–1315. doi:10.1021/ci010007x
+6. Sahigara, F.; Ballabio, D.; Todeschini, R.; Consonni, V. Defining a novel k-nearest neighbours approach to assess the applicability domain of a QSAR model for reliable predictions. Journal of Cheminformatics 2013, 5, 27. doi:10.1186/1758-2946-5-27
+7. Zeysing, B.; Gosch, C.; Terfort, A. Protecting groups for thiols suitable for Suzuki conditions. *Organic Letters* **2000**, 2, 1843–1845. doi:10.1021/ol0058902
+8. Liu, J.; Kimmel, K.; Dao, K.; Liu, Y.; Qi, M. Identification and elimination of an unexpected catalyst poison in Suzuki coupling. *Organic Process Research & Development* **2018**, 22, 111–116. doi:10.1021/acs.oprd.7b00342
+9. Gao, H.; Struble, T. J.; Coley, C. W.; Wang, Y.; Green, W. H.; Jensen, K. F. Using machine learning to predict suitable conditions for organic reactions. *ACS Central Science* **2018**, 4, 1465–1476. doi:10.1021/acscentsci.8b00357
+10. Wang, X.; et al. Generic interpretable reaction condition predictions with open reaction condition datasets and unsupervised learning of reaction center. *Research* **2023**, 6, 0231. doi:10.34133/research.0231
+11. Ryou, S.; Maser, M. R.; Cui, A. Y.; DeLano, T. J.; Yue, Y.; Reisman, S. E. Graph neural networks for the prediction of substrate-specific organic reaction conditions. arXiv:2007.04275 **2020**.
+12. Reacon: a template- and cluster-based framework for reaction condition prediction. *Chemical Science* **2025**. doi:10.1039/D4SC05946H
+13. Schwaller, P.; Vaucher, A. C.; Laino, T.; Reymond, J.-L. Prediction of chemical reaction yields using deep learning. *Machine Learning: Science and Technology* **2021**, 2, 015016. doi:10.1088/2632-2153/abc81d
+14. Probst, D.; Schwaller, P.; Reymond, J.-L. Reaction classification and yield prediction using the differential reaction fingerprint DRFP. *Digital Discovery* **2022**, 1, 91–97. doi:10.1039/D1DD00006C
+15. Togni, A. The pKa values of water in water: a long-standing, tiresome, yet soon forgotten issue? *CHIMIA* **2024**, 78, 167. doi:10.2533/chimia.2024.167
+16. Meloun, M.; Čápová, A.; Pilařová, L.; Pekárek, T. Multiwavelength UV-metric and pH-metric determination of the multiple dissociation constants of the lesinurad. *Journal of Pharmaceutical and Biomedical Analysis* **2018**, 158, 236–246. doi:10.1016/j.jpba.2018.05.047

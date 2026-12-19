@@ -1,0 +1,31 @@
+분석 대상 경로 정방향 단계 순서 (결과/screen4/s4_lesinurad.json)
+
+1단계  분류: 0.0 Unrecognized
+       반응물: NNC=O + S=C(S)Nc1cccc2ccccc12
+       생성물: Sc1nncn1-c1cccc2ccccc12
+       템플릿 26 / 정책확률 0.03610000014305115
+
+2단계  분류: 0.0 Unrecognized
+       반응물: O=C1CCC(=O)N1Br + Sc1nncn1-c1cccc2ccccc12
+       생성물: Sc1nncn1-c1ccc(Br)c2ccccc12
+       템플릿 3248 / 정책확률 0.06930000334978104
+
+3단계  분류: 0.0 Unrecognized
+       반응물: OB(O)C1CC1 + Sc1nncn1-c1ccc(Br)c2ccccc12
+       생성물: Sc1nncn1-c1ccc(C2CC2)c2ccccc12
+       템플릿 332 / 정책확률 0.527899980545044
+
+4단계  분류: 0.0 Unrecognized
+       반응물: CCOC(=O)CBr + Sc1nncn1-c1ccc(C2CC2)c2ccccc12
+       생성물: CCOC(=O)CSc1nncn1-c1ccc(C2CC2)c2ccccc12
+       템플릿 75 / 정책확률 0.06300000101327896
+
+5단계  분류: 0.0 Unrecognized
+       반응물: O=C1CCC(=O)N1Br + CCOC(=O)CSc1nncn1-c1ccc(C2CC2)c2ccccc12
+       생성물: CCOC(=O)CSc1nnc(Br)n1-c1ccc(C2CC2)c2ccccc12
+       템플릿 24 / 정책확률 0.007199999876320362
+
+6단계  분류: 0.0 Unrecognized
+       반응물: CCOC(=O)CSc1nnc(Br)n1-c1ccc(C2CC2)c2ccccc12
+       생성물: O=C(O)CSc1nnc(Br)n1-c1ccc(C2CC2)c2ccccc12
+       템플릿 22064 / 정책확률 0.675599992275238

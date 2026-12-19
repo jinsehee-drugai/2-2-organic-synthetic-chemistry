@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "upstage/solar-pro4",
+  "agent": {
+    "build": {
+      "model": "upstage/solar-pro4",
+      "variant": "max"
+    }
+  },
+  "permission": {
+    "edit": {
+      "*": "deny",
+      "output/*": "allow",
+      "*_done.md": "deny"
+    },
+    "skill": {
+      "*": "deny"
+    },
+    "webfetch": "deny",
+    "websearch": "deny",
+    "external_directory": "deny",
+    "bash": {
+      "*": "deny",
+      "python skill/tools/*": "allow",
+      "py skill/tools/*": "allow",
+      "./.venv/Scripts/python.exe skill/tools/*": "allow",
+      "./.venv/bin/python skill/tools/*": "allow",
+      "*Python312*python.exe* skill/tools/*": "allow",
+      "git clone https://github.com/jinsehee-drugai/2-2-organic-synthetic-chemistry*": "allow",
+      "iwr https://github.com/jinsehee-drugai/2-2-organic-synthetic-chemistry/*": "allow",
+      "Invoke-WebRequest https://github.com/jinsehee-drugai/2-2-organic-synthetic-chemistry/*": "allow",
+      "Expand-Archive dl.zip*": "allow",
+      "winget install -e --id Python.Python.3.12 *": "allow",
+      "ls": "allow",
+      "ls *": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "wc *": "allow",
+      "grep *": "allow",
+      "mkdir *": "allow",
+      "cd *": "allow",
+      "echo *": "allow",
+      "git --version": "allow",
+      "python --version": "allow",
+      "python -m pip show *": "allow",
+      "python -m pip install -r requirements.txt": "allow",
+      "*>*": "deny"
+    }
+  }
+}
