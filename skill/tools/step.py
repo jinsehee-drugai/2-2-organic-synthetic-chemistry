@@ -90,10 +90,14 @@ def check_lock():
 
 def ask(state, lines, action="아무 말 없이 바로 write 도구를 불러 위의 일을 하고, 이어서"):
     """print the next thing to do and stop"""
+    again = state.get("last_ask") == lines[0]
+    state["last_ask"] = lines[0]
     write(STATE, json.dumps(state, ensure_ascii=False, indent=1))
+    if again:
+        print("※ 방금 받은 것과 똑같은 지시다. 파일을 아직 쓰지 않았다. 이 명령을 또 치지 말고, 지금 write 도구부터 부른다.\n")
     print("\n".join(lines))
     print("\n다음 행동: %s `%s %s/step.py` 를 실행한다." % (action, PY, TOOLS))
-    print("아직 끝나지 않았다. '작성합니다' 같은 말만 하고 끝내면 실패다. 설명이나 요약을 쓰고 멈춰도 실패다.")
+    print("아직 끝나지 않았다. 이 답변에 도구 호출이 없으면 실패다. 먼저 도구를 부르고, 말은 하지 않는다. 설명이나 요약을 쓰고 멈춰도 실패다.")
     sys.exit(0)
 
 

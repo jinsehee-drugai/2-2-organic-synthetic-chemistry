@@ -45,7 +45,9 @@
       "python --version": "allow",
       "python -m pip show *": "allow",
       "python -m pip install -r requirements.txt": "allow",
-      "*>*": "deny"
+      "*>*": "deny",
+      "*skill/tools/step.py 2>&1": "allow",
+      "*skill/tools/solar_run.py 2>&1": "allow"
     }
   }
 }
