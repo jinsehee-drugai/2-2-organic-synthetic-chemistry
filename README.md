@@ -67,7 +67,7 @@ git clone https://github.com/jinsehee-drugai/2-2-organic-synthetic-chemistry.git
 
 레시누라드 합성 경로·조건·수율 예측 모델의 문헌 대조, 유기합성 기말 프로젝트.
 
-- `skill/` 에이전트가 읽는 지시(`SKILL.md`), 도구(`tools/`), 모범 본문(`answer_key/`), 그림·표·서식(`assets/`), 예측 결과와 근거 자료(`data/`) · `report/` 최종 보고서 둘: `원본_보고서`(저자가 직접 쓴 것)와 `Solar재현_보고서`(Solar Pro 4 가 이 저장소로 쓴 것), 각각 docx·pdf. 재현하는 에이전트는 열지 않는다
+- `skill/` 에이전트가 읽는 지시(`SKILL.md`), 도구(`tools/`), 모범 본문(`answer_key/`), 그림·표·서식(`assets/`), 예측 결과와 근거 자료(`data/`) · `report/` `Solar재현_보고서`(Solar Pro 4 가 이 저장소로 쓴 것, docx·pdf)와 시험 기록. 재현하는 에이전트는 열지 않는다
 - 밝혀 두는 것: 모범 본문(저자의 완성 보고서)이 `skill/answer_key/` 에 들어 있고, 에이전트는 그것을 참고해서 쓴다(문장이 같아도 되고 달라도 된다). 그림·표·참고문헌은 주어진 것을 배치한다.
 - 밝혀 두는 것: 합성 경로·조건·수율 예측 모델(AiZynthFinder, ASKCOS, Parrot, Yield-BERT, DRFP)은 저자가 미리 돌렸고, 그 결과가 `skill/data/` 와 모범 본문에 있다. 이 저장소의 도구는 모델을 다시 돌리지 않는다. 쓴 모델의 이름과 결과는 `skill/SKILL.md` 아래쪽에 있다.
 - 보고서 본문의 `자료/…`, `결과/…` 는 `skill/data/자료/`, `skill/data/결과/` 이다.
