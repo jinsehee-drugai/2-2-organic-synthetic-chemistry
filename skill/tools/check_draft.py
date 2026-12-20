@@ -107,7 +107,19 @@ def check(folder, only=None, copying=False, waive=()):
         have = draft[name]
         wk, hk = [k for k, _ in want], [k for k, _ in have]
         if wk != hk:
-            err(name, "블록 순서가 다르다. 고치는 법: 모범과 같은 순서로 문단·제목·표시를 놓는다.\n      모범: %s\n      초안: %s" % (" ".join(wk), " ".join(hk)))
+            i = 0
+            while i < min(len(wk), len(hk)) and wk[i] == hk[i]:
+                i += 1
+
+            def snip(blocks, j):
+                return ("%d번째 블록 %s \"%s…\"" % (j + 1, blocks[j][0], blocks[j][1][:28])) if j < len(blocks) else "%d번째 블록 없음" % (j + 1)
+            if len(wk) != len(hk):
+                head = "블록 수가 다르다: 모범 %d개 / 초안 %d개. %d번째 블록부터 어긋났다." % (len(wk), len(hk), i + 1)
+            else:
+                head = "블록 종류가 다르다. %d번째 블록부터 어긋났다." % (i + 1)
+            if len(hk) < len(wk):
+                head += " 블록 사이에 빈 줄이 없으면 한 문단으로 합쳐진다. 문단·제목·[[ ]] 줄·**굵은 줄** 하나하나 사이에 빈 줄을 한 줄씩 넣는다."
+            err(name, "%s\n      모범 %s\n      초안 %s\n      고치는 법: 모범과 같은 순서·같은 수로 쓴다." % (head, snip(want, i), snip(have, i)))
             continue
         sw = "\n".join(t for k, t in want if k in PROSE)
         sh = "\n".join(t for k, t in have if k in PROSE)

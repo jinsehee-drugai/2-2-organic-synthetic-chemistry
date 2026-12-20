@@ -1,7 +1,7 @@
 {
  "skill/SKILL.md": "d41a6c6d7f8c63cb8ebed65739fe4e3fbcbedd596dab238ddabc9987a2b21981",
  "skill/answer_key/model_ko/model_draft.md": "f1f64f217afdeaf0dc5a148ce0e8d7d61c0ebb3d6fec54c4dc67c40bac04dbea",
- "skill/answer_key/required_words.md": "a0def7b3352158b9a5efb9bb15b9b8dee3c67cd552de81539bb19e1a338cd441",
+ "skill/answer_key/required_words.md": "5f2c994752930d44c4fddeabc4954066161dc027fda6dca13ae5aa53db15db8a",
  "skill/answer_key/sections.json": "4b05fe2d5ae849ef80fa5fb94321b1faf85e4d35ba95686163fc62ca8986eb31",
  "skill/assets/figures/eq01.png": "433b56c9aa161c9c7bd17608f45e6131d371c994fff770a97e35b2531c6c6c48",
  "skill/assets/figures/eq02.png": "c648db4dc7b5206859435353b3c5b79f3f8d57872c0f9280fd372a425981222e",
@@ -48,10 +48,10 @@
  "skill/tools/assemble_draft.py": "9e06d0c3debad34688254a00d7659110bc751002652758d3389bb5aacf233dab",
  "skill/tools/build_report.py": "4336983ccf79cf9f461d9c2da5df818be69b8ab9ce6f5cd4ceab5ae95833c1c4",
  "skill/tools/check_docx.py": "9320e9a290e30a49c85fea70ff9c1237dbd2538943ce2af1e9eb909fbe9480ff",
- "skill/tools/check_draft.py": "eca722f20f96eb69e70e74ae4d55b320addaeb6ab781955ac2484648fa7485dc",
+ "skill/tools/check_draft.py": "fa30e3fd327a7ff38b6e651083c4e97efb7c880cb9baf6dda6732e20c047974f",
  "skill/tools/docx_blocks.py": "3e3e02655cee7813edfff7e1b6d41a9e35f9e3d865247bdf18cb2855b79ad8de",
  "skill/tools/draft_io.py": "8a9ab55ee516a92dead1775864b5100b7322e941c9f7b09b0c11936d702e66cc",
  "skill/tools/export_pdf.ps1": "b4a16545aa11a793be32565b0987a16007be499889c253c6e8ee83fbc48146a6",
  "skill/tools/solar_run.py": "f652a89f1458dc0f10a826b557d38954fb18beb3035f3ebac074965a97fcc538",
- "skill/tools/step.py": "2fe27dc22b14ab338424e9b805af538a3abb9b44c513dcbebaafdd2a806217ba"
+ "skill/tools/step.py": "e34426833e9b23833df0cedd03de711e333af58fde315d527ae946fab9141fdc"
 }

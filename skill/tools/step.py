@@ -106,8 +106,11 @@ def waived(state):
 
 
 def numbered(name, blocks):
+    """the model blocks, one blank line between blocks (the same shape the draft file must have)"""
     out, k = [], 0
     for kind, t in blocks:
+        if out:
+            out.append("")
         if kind in PROSE:
             k += 1
             out.append("[%s-%d] %s" % (name[:2], k, t))
@@ -116,10 +119,18 @@ def numbered(name, blocks):
     return out
 
 
+def skeleton(name):
+    """block by block outline of one section, for a file whose block order was refused again and again"""
+    out = []
+    for i, (kind, t) in enumerate(MODEL[name], 1):
+        out.append("%d. %s" % (i, ("문단 (모범 문단 %s…)" % t[:16]) if kind in PROSE else "이 줄 그대로: " + t))
+    return out
+
+
 RULES = [
     "쓰는 법:",
     "- 문단 길이는 모범 문단과 비슷하게 쓴다. 문단을 합치거나 나누지 않는다.",
-    "- 블록 순서는 모범과 같게. 제목 줄과 [[FIGURE n]] · [[EQUATION n]] · [[TABLE n]] 줄은 글자 그대로. 블록 사이는 빈 줄.",
+    "- 블록 순서는 모범과 같게. 제목 줄과 [[FIGURE n]] · [[EQUATION n]] · [[TABLE n]] 줄은 글자 그대로. 블록(제목 줄, 문단, [[ ]] 줄, **굵은 줄**) 하나하나 사이에 반드시 빈 줄 한 줄. 빈 줄이 없으면 한 문단으로 합쳐져 거절된다.",
     "- 모범을 참고해서 쓴다. 모범 문장과 같아도 되고, 말을 바꿔도 된다. 일부러 바꾸려고 애쓰지 않는다. 뜻을 바꾸지 않는다.",
     "- 숫자·영문 이름·인용 [n]·**굵은 표시**는 그대로. 높다/낮다, 있다/없다, 같다/다르다, 않다/못하다 같은 말은 빼거나 뒤집지 않는다. 말투는 '~다'.",
     "- 아래의 [00-1] 같은 번호는 파일에 쓰지 않는다. 모범에 없는 설명·요약·주장·한계를 더하지 않는다.",
@@ -139,6 +150,11 @@ def refuse_section(state, name, folder, errors):
     lines += [" - %s: %s" % (e["where"], e["detail"]) for e in errors[:8]]
     for where in sorted(set(e["where"] for e in errors if "문단" in e["where"])):
         state["refused"][where] = state["refused"].get(where, 0) + 1
+    if any(e["where"] == name and "블록" in e["detail"] for e in errors):
+        key = name + " 구조"
+        state["refused"][key] = state["refused"].get(key, 0) + 1
+        if state["refused"][key] >= TRIES:
+            lines += ["", "블록 순서가 %d번 거절되었다. 아래 뼈대 그대로 (블록 수 %d개, 블록마다 빈 줄 한 줄) 쓴다:" % (state["refused"][key], len(MODEL[name]))] + skeleton(name)
     stuck = [w for w in waived(state) if w.startswith(name) and any(e["where"] == w for e in errors)]
     if stuck:
         lines.append("여러 번 걸린 문단(%s)은 걸린 그 문장만 모범 문장을 가져다 쓰면 된다." % ", ".join(sorted(stuck)))
