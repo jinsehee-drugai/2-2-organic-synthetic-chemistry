@@ -190,12 +190,12 @@ def stage2(state):
                 break
             shown.append(name)
         lines = ["단계 2 (다시 대조): 남은 파일 %d개. 아래 %d개를 처음 보는 눈으로 모범과 문단마다 견준다." % (len(left), len(shown)),
-                 "요점이 빠졌거나, 뜻·방향이 바뀌었거나, 모범에 없는 말이 있는 파일만 write 도구로 파일 전체를 다시 쓴다. 나머지는 그대로 둔다.",
+                 "요점이 빠졌거나, 뜻·방향이 바뀌었거나, 모범에 없는 말이 있는 파일만 write 도구로 파일 전체를 다시 쓴다. 나머지는 그대로 둔다. 고칠 것이 없으면 아무것도 쓰지 말고 바로 다음 명령을 실행한다.",
                  "번호 [00-1] 은 파일에 쓰지 않고, 제목 줄과 [[ ]] 줄은 그대로 둔다.", ""]
         for name in shown:
             lines += review_block(name)
             state["reviewed"].append(name)
-        ask(state, lines, "고칠 파일이 있으면 write 도구로 고치고, 없으면 바로")
+        ask(state, lines, "고칠 파일이 있으면 write 도구로 고치고, 고칠 것이 없다고 보이면 그대로")
     errors = check(V2, waive=waived(state))
     if errors:
         name = errors[0]["where"][:5]

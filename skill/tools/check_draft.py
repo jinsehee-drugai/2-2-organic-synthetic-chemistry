@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Check a draft folder against the model draft. Wording may differ; structure, numbers and names may not.
 Usage: python skill/tools/check_draft.py output/draft_v1 [NN.md]
-Exit 0 and CHECK_OK when there is no error, else CHECK_ERRORS n."""
+Exit 0 and "고칠 것이 없다" when there is no error, else exit 1 and "고칠 것이 n건 있다"."""
 import difflib
 import io
 import json
@@ -55,7 +55,7 @@ def check_paragraph(where, want, have, section_want, section_have, err):
     wn, hn = numbers(want), numbers(have)
     for n in wn:
         if n not in hn:
-            err(where, "숫자 %s 가 빠졌다 (모범 문단: \"%s…\")" % (n, want[:45]))
+            err(where, "숫자 %s 가 빠졌다 (모범 문단: \"%s…\"). 고치는 법: 그 숫자를 모범 그대로 이 문단에 넣는다" % (n, want[:45]))
     for n in hn:
         if n not in numbers(section_want):
             err(where, "숫자 %s 는 모범의 이 절에 없다. 지우거나 모범의 숫자로 고쳐라" % n)
@@ -69,23 +69,23 @@ def check_paragraph(where, want, have, section_want, section_have, err):
     low = have.lower()
     for n in names(want):
         if n.lower() not in low:
-            err(where, "이름 %s 이(가) 빠졌다" % n)
+            err(where, "이름 %s 이(가) 빠졌다. 고치는 법: 모범 문단의 이름을 글자 그대로 넣는다" % n)
     if citations(want) != citations(have):
-        err(where, "인용 번호가 다르다: 모범 %s / 초안 %s" % (citations(want), citations(have)))
+        err(where, "인용 번호가 다르다: 모범 %s / 초안 %s. 고치는 법: 모범과 같은 번호를 같은 자리에 쓴다" % (citations(want), citations(have)))
     for a, b in PAIRS:
         for x, y in ((a, b), (b, a)):
             if have.count(x) < want.count(x) and have.count(y) > want.count(y):
-                err(where, "방향이 뒤집힌 것 같다: '%s' 이(가) 줄고 '%s' 이(가) 늘었다 (모범: \"%s…\")" % (x, y, want[:45]))
+                err(where, "방향이 뒤집힌 것 같다: '%s' 이(가) 줄고 '%s' 이(가) 늘었다 (모범: \"%s…\"). 고치는 법: 모범의 방향(높다/낮다 등)대로 되돌린다" % (x, y, want[:45]))
     if len(NEGATION.findall(want)) != len(NEGATION.findall(have)):
-        err(where, "부정(않·없·못·아니) 말의 수가 다르다. 뜻이 뒤집혔는지 확인하라 (모범: \"%s…\")" % want[:45])
+        err(where, "부정(않·없·못·아니) 말의 수가 다르다 (모범: \"%s…\"). 고치는 법: 모범처럼 부정 말을 같은 수로 맞춘다" % want[:45])
     wb = bigrams(want)
     if wb and len(wb & bigrams(have)) / float(len(wb)) < MIN_OVERLAP:
-        err(where, "모범 문단과 내용이 다르다 (모범: \"%s…\")" % want[:60])
+        err(where, "모범 문단과 내용이 다르다 (모범: \"%s…\"). 고치는 법: 모범 문단의 요점과 낱말을 빠짐없이 살려 다시 쓴다" % want[:60])
     if want.count("**") != have.count("**"):
-        err(where, "굵은 글씨 표시(**) 수가 다르다: 모범 %d / 초안 %d" % (want.count("**") // 2, have.count("**") // 2))
+        err(where, "굵은 글씨 표시(**) 수가 다르다: 모범 %d / 초안 %d. 고치는 법: 모범에서 ** 로 감싼 곳을 그대로 감싼다" % (want.count("**") // 2, have.count("**") // 2))
     ws, hs = len(sentences(want)), len(sentences(have))
     if hs < ws - 1:
-        err(where, "문장이 빠진 것 같다: 모범 %d문장 / 초안 %d문장" % (ws, hs))
+        err(where, "문장이 빠진 것 같다: 모범 %d문장 / 초안 %d문장. 고치는 법: 모범의 문장을 빠짐없이 옮긴다" % (ws, hs))
 
 
 def check(folder, only=None, copying=False, waive=()):
@@ -107,7 +107,7 @@ def check(folder, only=None, copying=False, waive=()):
         have = draft[name]
         wk, hk = [k for k, _ in want], [k for k, _ in have]
         if wk != hk:
-            err(name, "블록 순서가 다르다.\n      모범: %s\n      초안: %s" % (" ".join(wk), " ".join(hk)))
+            err(name, "블록 순서가 다르다. 고치는 법: 모범과 같은 순서로 문단·제목·표시를 놓는다.\n      모범: %s\n      초안: %s" % (" ".join(wk), " ".join(hk)))
             continue
         sw = "\n".join(t for k, t in want if k in PROSE)
         sh = "\n".join(t for k, t in have if k in PROSE)
@@ -126,7 +126,7 @@ def check(folder, only=None, copying=False, waive=()):
                     if re.search(r"(습니다|세요|해요|이에요)[.!?]?$", s):
                         err("%s 문단 %d" % (name, n), "말투는 '~다'로 쓴다: \"%s\"" % s[-25:])
                     if re.search(r"정답지|모범 본문|SKILL", s):
-                        err("%s 문단 %d" % (name, n), "안내말이 본문에 들어갔다: \"%s\"" % s[:40])
+                        err("%s 문단 %d" % (name, n), "안내말이 본문에 들어갔다: \"%s\". 고치는 법: 그 문장을 지운다" % s[:40])
             elif norm(w) != norm(h):
                 err(name, "제목과 표시는 글자 그대로 쓴다: \"%s\" (초안: \"%s\")" % (w, h))
     return errors
@@ -142,7 +142,7 @@ def main():
         json.dump({"errors": errors}, io.open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for e in errors[:30]:
         print(" - %s: %s" % (e["where"], e["detail"]))
-    print("CHECK_OK" if not errors else "CHECK_ERRORS %d" % len(errors))
+    print("고칠 것이 없다. 다음 명령은 `python skill/tools/step.py` 이다." if not errors else "고칠 것이 %d건 있다. 위의 '고치는 법'대로 고친 뒤 다시 검사한다." % len(errors))
     return 1 if errors else 0
 
 

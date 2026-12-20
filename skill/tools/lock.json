@@ -1,5 +1,5 @@
 {
- "skill/SKILL.md": "10faf143c8d43d5c978cdda7361ce04d169df0d1d75dbcbeaae45736ec642ab6",
+ "skill/SKILL.md": "d41a6c6d7f8c63cb8ebed65739fe4e3fbcbedd596dab238ddabc9987a2b21981",
  "skill/answer_key/model_ko/model_draft.md": "f1f64f217afdeaf0dc5a148ce0e8d7d61c0ebb3d6fec54c4dc67c40bac04dbea",
  "skill/answer_key/required_words.md": "a0def7b3352158b9a5efb9bb15b9b8dee3c67cd552de81539bb19e1a338cd441",
  "skill/answer_key/sections.json": "4b05fe2d5ae849ef80fa5fb94321b1faf85e4d35ba95686163fc62ca8986eb31",
@@ -47,11 +47,11 @@
  "skill/data/자료/후보선정_4단계부터.md": "90e9f804a512a9268ed4568349b89de391bb617913da553f4e99542bddc6a226",
  "skill/tools/assemble_draft.py": "9e06d0c3debad34688254a00d7659110bc751002652758d3389bb5aacf233dab",
  "skill/tools/build_report.py": "4336983ccf79cf9f461d9c2da5df818be69b8ab9ce6f5cd4ceab5ae95833c1c4",
- "skill/tools/check_docx.py": "f3e69b5b0f47145e1760b7bf526d32afc814ce25bdf1b8ab8e92e4576564152e",
- "skill/tools/check_draft.py": "6c2e678499fa5690269953101afa40b86588b2fba3534b1bd622441e019adc8b",
+ "skill/tools/check_docx.py": "9320e9a290e30a49c85fea70ff9c1237dbd2538943ce2af1e9eb909fbe9480ff",
+ "skill/tools/check_draft.py": "eca722f20f96eb69e70e74ae4d55b320addaeb6ab781955ac2484648fa7485dc",
  "skill/tools/docx_blocks.py": "3e3e02655cee7813edfff7e1b6d41a9e35f9e3d865247bdf18cb2855b79ad8de",
  "skill/tools/draft_io.py": "8a9ab55ee516a92dead1775864b5100b7322e941c9f7b09b0c11936d702e66cc",
  "skill/tools/export_pdf.ps1": "b4a16545aa11a793be32565b0987a16007be499889c253c6e8ee83fbc48146a6",
  "skill/tools/solar_run.py": "f652a89f1458dc0f10a826b557d38954fb18beb3035f3ebac074965a97fcc538",
- "skill/tools/step.py": "ba912f8b17c32ecb6c2e8a6899e263e16a36d318155d714eb300b149be4965bc"
+ "skill/tools/step.py": "2fe27dc22b14ab338424e9b805af538a3abb9b44c513dcbebaafdd2a806217ba"
 }

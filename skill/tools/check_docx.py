@@ -72,6 +72,7 @@ def main():
     for n, c, d in res:
         print("%s %s  %s" % ("PASS" if c else "FAIL", n, "" if c else d))
     print("layout: %d/%d pass" % (sum(c for _, c, _ in res), len(res)))
+    print("고칠 것이 없다. 다음 명령은 `python skill/tools/step.py` 이다." if all(c for _, c, _ in res) else "고칠 것이 있다: FAIL 줄의 설명대로 output/draft_v2 의 해당 절 파일을 고친다.")
 
 
 if __name__ == "__main__":
