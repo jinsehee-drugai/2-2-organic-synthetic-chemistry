@@ -1,8 +1,8 @@
 {
  "skill/SKILL.md": "fbc89fe76e6c9de71a7aeaeb48c7834e243e49f3e1f1b1515e9e7bd54aa3b32a",
- "skill/answer_key/model_ko/model_draft.md": "5edfa886df5e2b2e976f28c16f24f44a6e2ddf59ceeb61bdba2ec33f78eba206",
- "skill/answer_key/required_words.md": "5f2c994752930d44c4fddeabc4954066161dc027fda6dca13ae5aa53db15db8a",
- "skill/answer_key/sections.json": "4b05fe2d5ae849ef80fa5fb94321b1faf85e4d35ba95686163fc62ca8986eb31",
+ "skill/answer_key/model_ko/model_draft.md": "c337147a946ed08cea354c469a23a211bc7a61ab37aa7c3fed857561f76c751b",
+ "skill/answer_key/required_words.md": "31cda5408571c8ea5a79c7916d0e350a3b47871407a04183caad541eeae06376",
+ "skill/answer_key/sections.json": "74d5956a7bedd501586a404b474bcd009cb37211f7a4583ab2b01d1093c69914",
  "skill/assets/figures/eq01.png": "433b56c9aa161c9c7bd17608f45e6131d371c994fff770a97e35b2531c6c6c48",
  "skill/assets/figures/eq02.png": "c648db4dc7b5206859435353b3c5b79f3f8d57872c0f9280fd372a425981222e",
  "skill/assets/figures/fig01.png": "c395b4b37a9aeacc4f5604b197e1478aace7ce5fe6f606f1e208295a56059253",
@@ -15,7 +15,9 @@
  "skill/assets/figures/fig08.png": "bb5f1e271f03d3d932125a72d225ddd1f308c519e6d4455f14f5d0ad37434789",
  "skill/assets/figures/fig09.png": "4441d0b61e71e4e2b963e31e692773a82fd2e2612df3e7430bb5fa84baf05bf0",
  "skill/assets/figures/fig10.png": "1eff2d5b390fc8e794707311cd81589aa86166316390110bdff3d0ac7e7070ae",
- "skill/assets/layout.json": "96dc2c56220f55767fc44e30ad77cd5daa8a8674e04e98805ac8e6f1ed60b40a",
+ "skill/assets/figures/fig11.png": "800eb2fb3efcfc5c98dfbff3b7e26557000d846a7d5b1dbf0a0c570e607cf7c6",
+ "skill/assets/figures/fig12.png": "b743cd5cae408132077c59f3a41067b51d64390e5ba3ae439d694ad9b75c4283",
+ "skill/assets/layout.json": "028674599433b452c1fd192dfff843806bacbbaf577f9372716230659d69302d",
  "skill/assets/references.md": "f74619cba9c5b57864d037e6cd8470bd6901f80d4b36044f4e8506ffba50c728",
  "skill/assets/tables/table1.csv": "690e926231b5d55f6212546a04f5e0791f3b2de153aea5f2c788a585dd526f90",
  "skill/assets/tables/table10.csv": "343cc111e8339aed0b318ff9bf57ef9494a41bc065a83e39026d9629a0ba670b",
@@ -30,6 +32,7 @@
  "skill/assets/tables/table19.csv": "dad3496f11bf527ce5e10cdeccf759564518a66881b22afacf2296d4649e9b3a",
  "skill/assets/tables/table2.csv": "177207f7b4856af73e0050a171051daf729c3d12cb1b3318ff6f31bf173c6119",
  "skill/assets/tables/table20.csv": "8883e3334319dc729c76c378900a358a524f92ae19211703df57c89c7bb5d27f",
+ "skill/assets/tables/table21.csv": "044c290c9f4df329a62ec983c03a53ee91ab62191f0aaf2a5afe5dd020d300fe",
  "skill/assets/tables/table3.csv": "713d25f85637e307eec4064c08902736c090e6d60a84c0dea2019767415e9bf0",
  "skill/assets/tables/table4.csv": "ac595527190a724e4fd0ce1c5ecd212a41f4989978f50b6e665efab4490a6f88",
  "skill/assets/tables/table5.csv": "9740b8f04596e4140bc4ce0ddaf194862a34cd389cfddebb82eda6ee0060e74e",
@@ -37,7 +40,7 @@
  "skill/assets/tables/table7.csv": "1007e6b5a149acddf5292c23890ca370ae1302f5b796246d0b92e7d78112d8b5",
  "skill/assets/tables/table8.csv": "1fd162f40cf24571814124b283b6b92b67ff619f85df40cb100478053b9b2db6",
  "skill/assets/tables/table9.csv": "5dafd399b575293d83892324c2ab32db8ce7c65c91dec243785738d7658ab8dc",
- "skill/assets/template.docx": "99ba595529cc7a8243d33b6813b65993d98c707852497c611870b0029b8ef962",
+ "skill/assets/template.docx": "f1e6d464fe19eff11eac0499c3c5156de1138cb76d67857d05ce6c6b9250f8dc",
  "skill/data/README.md": "a13be806ca881e13aa232cbb7771f80ecbde470e6c867f8804dded3009eace67",
  "skill/data/결과/route_order.txt": "654b13ee521a276323278bbf2b84c79062d415fcf54e81ad64fe1a4562bcd724",
  "skill/data/결과/입체/shield_면별.log": "1e24623d4bcf40b2964e1405e583d404ea1175b94a73fb0504445c72b73eaf84",
@@ -53,5 +56,5 @@
  "skill/tools/draft_io.py": "8a9ab55ee516a92dead1775864b5100b7322e941c9f7b09b0c11936d702e66cc",
  "skill/tools/export_pdf.ps1": "b4a16545aa11a793be32565b0987a16007be499889c253c6e8ee83fbc48146a6",
  "skill/tools/solar_run.py": "f652a89f1458dc0f10a826b557d38954fb18beb3035f3ebac074965a97fcc538",
- "skill/tools/step.py": "e34426833e9b23833df0cedd03de711e333af58fde315d527ae946fab9141fdc"
+ "skill/tools/step.py": "086a02c6cf0570a76486ae574f928fc378e03889695dc4071cf8a848173459d3"
 }
